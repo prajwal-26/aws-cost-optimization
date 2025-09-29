@@ -1,0 +1,21 @@
+This Lambda function is designed to automatically clean up unused AWS resources – specifically, EBS snapshots and volumes – to save costs and maintain hygiene.
+
+The flow works in two main steps:
+
+Snapshot Cleanup:
+
+First, it lists all snapshots owned by the account.
+
+Then, it retrieves all EBS volumes that are in the available (unattached) state.
+
+For each snapshot, it checks if it belongs to one of those unused volumes and if the snapshot state is completed.
+
+If both conditions are met, the snapshot is deleted. Otherwise, it is skipped.
+
+Volume Cleanup:
+
+After cleaning snapshots, it refreshes the list of available volumes.
+
+It then tries to delete each available volume.
+
+If a delete fails (due to dependencies or permission issues), the error is logged using exception handling.
